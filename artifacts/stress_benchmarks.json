@@ -1,0 +1,4441 @@
+{
+  "synthetic_seeds": [
+    {
+      "seed": 42,
+      "rows": 103104,
+      "holdout": 20736,
+      "selected": "neural_mlp",
+      "selected_mae": 4.004911513,
+      "baseline_mae": 12.09833263,
+      "coverage": 0.9036921372,
+      "fault_f1": {
+        "absolute_residual": 0.9185548071,
+        "isolation_forest": 0.8823188406,
+        "weighted_logistic": 0.9817142857
+      },
+      "runtime_ms": 5198.498536
+    },
+    {
+      "seed": 17,
+      "rows": 103104,
+      "holdout": 20736,
+      "selected": "neural_mlp",
+      "selected_mae": 3.731857245,
+      "baseline_mae": 12.01470844,
+      "coverage": 0.9179794695,
+      "fault_f1": {
+        "absolute_residual": 0.9458972047,
+        "isolation_forest": 0.8462177889,
+        "weighted_logistic": 0.9799235182
+      },
+      "runtime_ms": 5623.250007
+    },
+    {
+      "seed": 99,
+      "rows": 103104,
+      "holdout": 20736,
+      "selected": "neural_mlp",
+      "selected_mae": 4.414788369,
+      "baseline_mae": 12.71299242,
+      "coverage": 0.9112838111,
+      "fault_f1": {
+        "absolute_residual": 0.9359041167,
+        "isolation_forest": 0.6547352722,
+        "weighted_logistic": 0.9709497207
+      },
+      "runtime_ms": 5023.50246
+    }
+  ],
+  "industrial_horizons": [
+    {
+      "minutes": 15,
+      "records": 35040,
+      "holdout": 6874,
+      "selected": "gradient_boost",
+      "models": [
+        {
+          "name": "persistence",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 5.512178794,
+            "rmse_kwh": 12.23413912,
+            "bias_kwh": 0.01745114345
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 5.474799244,
+            "rmse_kwh": 12.34625344,
+            "bias_kwh": -0.0001149258074
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "seasonal_24h",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 13.63758004,
+            "rmse_kwh": 25.26683404,
+            "bias_kwh": 0.7114594595
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 14.97834158,
+            "rmse_kwh": 27.57209658,
+            "bias_kwh": 0.2747017748
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "ridge",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 6.188331067,
+            "rmse_kwh": 11.0745074,
+            "bias_kwh": -0.03818978523
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 6.476474479,
+            "rmse_kwh": 11.40749536,
+            "bias_kwh": 0.06074580356
+          },
+          "train_ms": 3.446863
+        },
+        {
+          "name": "gradient_boost",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 5.263730103,
+            "rmse_kwh": 9.839290419,
+            "bias_kwh": 0.5285773479
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 5.304323141,
+            "rmse_kwh": 9.863939006,
+            "bias_kwh": 0.75544323
+          },
+          "train_ms": 360.006027
+        },
+        {
+          "name": "ridge_residual_boost",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 5.762410498,
+            "rmse_kwh": 9.99621241,
+            "bias_kwh": 0.01366593464
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 5.949570648,
+            "rmse_kwh": 10.17038758,
+            "bias_kwh": 0.07025897896
+          },
+          "train_ms": 208.316098
+        },
+        {
+          "name": "neural_mlp",
+          "selection": {
+            "n": 2405,
+            "mae_kwh": 5.297909612,
+            "rmse_kwh": 9.526310043,
+            "bias_kwh": 0.227152187
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 6.074400722,
+            "rmse_kwh": 10.27242888,
+            "bias_kwh": 0.838325785
+          },
+          "train_ms": 591.50108
+        }
+      ],
+      "uncertainty": {
+        "nominal": 0.9,
+        "radius_kwh": 16.39174964,
+        "holdout_coverage": 0.9080593541
+      },
+      "trace": [
+        {
+          "timestamp": "2018-12-30T00:00",
+          "origin": "2018-12-29T23:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T00:15",
+          "origin": "2018-12-30T00:00",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T00:30",
+          "origin": "2018-12-30T00:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.518100294,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-30T00:45",
+          "origin": "2018-12-30T00:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T01:00",
+          "origin": "2018-12-30T00:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-30T01:15",
+          "origin": "2018-12-30T01:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-30T01:30",
+          "origin": "2018-12-30T01:15",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T01:45",
+          "origin": "2018-12-30T01:30",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T02:00",
+          "origin": "2018-12-30T01:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-30T02:15",
+          "origin": "2018-12-30T02:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T02:30",
+          "origin": "2018-12-30T02:15",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T02:45",
+          "origin": "2018-12-30T02:30",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T03:00",
+          "origin": "2018-12-30T02:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T03:15",
+          "origin": "2018-12-30T03:00",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T03:30",
+          "origin": "2018-12-30T03:15",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T03:45",
+          "origin": "2018-12-30T03:30",
+          "actual_kwh": 4.86,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-30T04:00",
+          "origin": "2018-12-30T03:45",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 7.85451072,
+          "persistence_kwh": 4.86
+        },
+        {
+          "timestamp": "2018-12-30T04:15",
+          "origin": "2018-12-30T04:00",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.85
+        },
+        {
+          "timestamp": "2018-12-30T04:30",
+          "origin": "2018-12-30T04:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T04:45",
+          "origin": "2018-12-30T04:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T05:00",
+          "origin": "2018-12-30T04:45",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T05:15",
+          "origin": "2018-12-30T05:00",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T05:30",
+          "origin": "2018-12-30T05:15",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T05:45",
+          "origin": "2018-12-30T05:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:00",
+          "origin": "2018-12-30T05:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:15",
+          "origin": "2018-12-30T06:00",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:30",
+          "origin": "2018-12-30T06:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T06:45",
+          "origin": "2018-12-30T06:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T07:00",
+          "origin": "2018-12-30T06:45",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T07:15",
+          "origin": "2018-12-30T07:00",
+          "actual_kwh": 4.36,
+          "forecast_kwh": 4.260759663,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T07:30",
+          "origin": "2018-12-30T07:15",
+          "actual_kwh": 4.97,
+          "forecast_kwh": 7.043987171,
+          "persistence_kwh": 4.36
+        },
+        {
+          "timestamp": "2018-12-30T07:45",
+          "origin": "2018-12-30T07:30",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 7.784232709,
+          "persistence_kwh": 4.97
+        },
+        {
+          "timestamp": "2018-12-30T08:00",
+          "origin": "2018-12-30T07:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 4.447822283,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-30T08:15",
+          "origin": "2018-12-30T08:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 9.250548354,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T08:30",
+          "origin": "2018-12-30T08:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 6.236803121,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T08:45",
+          "origin": "2018-12-30T08:30",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T09:00",
+          "origin": "2018-12-30T08:45",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T09:15",
+          "origin": "2018-12-30T09:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T09:30",
+          "origin": "2018-12-30T09:15",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T09:45",
+          "origin": "2018-12-30T09:30",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T10:00",
+          "origin": "2018-12-30T09:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T10:15",
+          "origin": "2018-12-30T10:00",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T10:30",
+          "origin": "2018-12-30T10:15",
+          "actual_kwh": 4,
+          "forecast_kwh": 6.084099428,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T10:45",
+          "origin": "2018-12-30T10:30",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 7.817853534,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T11:00",
+          "origin": "2018-12-30T10:45",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 7.817853534,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T11:15",
+          "origin": "2018-12-30T11:00",
+          "actual_kwh": 4.28,
+          "forecast_kwh": 6.818496593,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T11:30",
+          "origin": "2018-12-30T11:15",
+          "actual_kwh": 4.61,
+          "forecast_kwh": 8.298812119,
+          "persistence_kwh": 4.28
+        },
+        {
+          "timestamp": "2018-12-30T11:45",
+          "origin": "2018-12-30T11:30",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 1.76318525,
+          "persistence_kwh": 4.61
+        },
+        {
+          "timestamp": "2018-12-30T12:00",
+          "origin": "2018-12-30T11:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 0.383475617,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-30T12:15",
+          "origin": "2018-12-30T12:00",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 0,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T12:30",
+          "origin": "2018-12-30T12:15",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 0,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T12:45",
+          "origin": "2018-12-30T12:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 4.69565729,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T13:00",
+          "origin": "2018-12-30T12:45",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 4.69565729,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T13:15",
+          "origin": "2018-12-30T13:00",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 7.434443529,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T13:30",
+          "origin": "2018-12-30T13:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 7.289501538,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T13:45",
+          "origin": "2018-12-30T13:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.939157438,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T14:00",
+          "origin": "2018-12-30T13:45",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 5.521763677,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T14:15",
+          "origin": "2018-12-30T14:00",
+          "actual_kwh": 4,
+          "forecast_kwh": 5.905173682,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T14:30",
+          "origin": "2018-12-30T14:15",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 5.905173682,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T14:45",
+          "origin": "2018-12-30T14:30",
+          "actual_kwh": 4.82,
+          "forecast_kwh": 5.905173682,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T15:00",
+          "origin": "2018-12-30T14:45",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 13.88170327,
+          "persistence_kwh": 4.82
+        },
+        {
+          "timestamp": "2018-12-30T15:15",
+          "origin": "2018-12-30T15:00",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 6.340288263,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T15:30",
+          "origin": "2018-12-30T15:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.956878258,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T15:45",
+          "origin": "2018-12-30T15:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.67446737,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T16:00",
+          "origin": "2018-12-30T15:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 5.67446737,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T16:15",
+          "origin": "2018-12-30T16:00",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 3.502076527,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T16:30",
+          "origin": "2018-12-30T16:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 3.502076527,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T16:45",
+          "origin": "2018-12-30T16:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T17:00",
+          "origin": "2018-12-30T16:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T17:15",
+          "origin": "2018-12-30T17:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T17:30",
+          "origin": "2018-12-30T17:15",
+          "actual_kwh": 4,
+          "forecast_kwh": 3.309049578,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T17:45",
+          "origin": "2018-12-30T17:30",
+          "actual_kwh": 4.75,
+          "forecast_kwh": 3.692459583,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T18:00",
+          "origin": "2018-12-30T17:45",
+          "actual_kwh": 4.68,
+          "forecast_kwh": 6.433566461,
+          "persistence_kwh": 4.75
+        },
+        {
+          "timestamp": "2018-12-30T18:15",
+          "origin": "2018-12-30T18:00",
+          "actual_kwh": 3.89,
+          "forecast_kwh": 6.433566461,
+          "persistence_kwh": 4.68
+        },
+        {
+          "timestamp": "2018-12-30T18:30",
+          "origin": "2018-12-30T18:15",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 3.435118952,
+          "persistence_kwh": 3.89
+        },
+        {
+          "timestamp": "2018-12-30T18:45",
+          "origin": "2018-12-30T18:30",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-30T19:00",
+          "origin": "2018-12-30T18:45",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T19:15",
+          "origin": "2018-12-30T19:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T19:30",
+          "origin": "2018-12-30T19:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T19:45",
+          "origin": "2018-12-30T19:30",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T20:00",
+          "origin": "2018-12-30T19:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T20:15",
+          "origin": "2018-12-30T20:00",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T20:30",
+          "origin": "2018-12-30T20:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T20:45",
+          "origin": "2018-12-30T20:30",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 3.572354538,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T21:00",
+          "origin": "2018-12-30T20:45",
+          "actual_kwh": 4.32,
+          "forecast_kwh": 3.698423912,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-30T21:15",
+          "origin": "2018-12-30T21:00",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 6.696871421,
+          "persistence_kwh": 4.32
+        },
+        {
+          "timestamp": "2018-12-30T21:30",
+          "origin": "2018-12-30T21:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 3.955764543,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-30T21:45",
+          "origin": "2018-12-30T21:30",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 3.955764543,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-30T22:00",
+          "origin": "2018-12-30T21:45",
+          "actual_kwh": 4,
+          "forecast_kwh": 3.955764543,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T22:15",
+          "origin": "2018-12-30T22:00",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 4.373158304,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T22:30",
+          "origin": "2018-12-30T22:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 3.989748299,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T22:45",
+          "origin": "2018-12-30T22:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-30T23:00",
+          "origin": "2018-12-30T22:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T23:15",
+          "origin": "2018-12-30T23:00",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-30T23:30",
+          "origin": "2018-12-30T23:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-30T23:45",
+          "origin": "2018-12-30T23:30",
+          "actual_kwh": 2.92,
+          "forecast_kwh": 4.134690289,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T00:00",
+          "origin": "2018-12-30T23:45",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 2.92
+        },
+        {
+          "timestamp": "2018-12-31T00:15",
+          "origin": "2018-12-31T00:00",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T00:30",
+          "origin": "2018-12-31T00:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T00:45",
+          "origin": "2018-12-31T00:30",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T01:00",
+          "origin": "2018-12-31T00:45",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T01:15",
+          "origin": "2018-12-31T01:00",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T01:30",
+          "origin": "2018-12-31T01:15",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T01:45",
+          "origin": "2018-12-31T01:30",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T02:00",
+          "origin": "2018-12-31T01:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T02:15",
+          "origin": "2018-12-31T02:00",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T02:30",
+          "origin": "2018-12-31T02:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T02:45",
+          "origin": "2018-12-31T02:30",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T03:00",
+          "origin": "2018-12-31T02:45",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T03:15",
+          "origin": "2018-12-31T03:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T03:30",
+          "origin": "2018-12-31T03:15",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T03:45",
+          "origin": "2018-12-31T03:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T04:00",
+          "origin": "2018-12-31T03:45",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T04:15",
+          "origin": "2018-12-31T04:00",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T04:30",
+          "origin": "2018-12-31T04:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T04:45",
+          "origin": "2018-12-31T04:30",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T05:00",
+          "origin": "2018-12-31T04:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T05:15",
+          "origin": "2018-12-31T05:00",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T05:30",
+          "origin": "2018-12-31T05:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T05:45",
+          "origin": "2018-12-31T05:30",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T06:00",
+          "origin": "2018-12-31T05:45",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T06:15",
+          "origin": "2018-12-31T06:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T06:30",
+          "origin": "2018-12-31T06:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T06:45",
+          "origin": "2018-12-31T06:30",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T07:00",
+          "origin": "2018-12-31T06:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T07:15",
+          "origin": "2018-12-31T07:00",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T07:30",
+          "origin": "2018-12-31T07:15",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 4.545156788,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T07:45",
+          "origin": "2018-12-31T07:30",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 4.545156788,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T08:00",
+          "origin": "2018-12-31T07:45",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 3.984205916,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T08:15",
+          "origin": "2018-12-31T08:00",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 11.42680362,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T08:30",
+          "origin": "2018-12-31T08:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 13.97371158,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-31T08:45",
+          "origin": "2018-12-31T08:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 13.94707726,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T09:00",
+          "origin": "2018-12-31T08:45",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 12.5579023,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T09:15",
+          "origin": "2018-12-31T09:00",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T09:30",
+          "origin": "2018-12-31T09:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T09:45",
+          "origin": "2018-12-31T09:30",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-31T10:00",
+          "origin": "2018-12-31T09:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T10:15",
+          "origin": "2018-12-31T10:00",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T10:30",
+          "origin": "2018-12-31T10:15",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 11.62943087,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-31T10:45",
+          "origin": "2018-12-31T10:30",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 22.05846428,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T11:00",
+          "origin": "2018-12-31T10:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 14.71395707,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T11:15",
+          "origin": "2018-12-31T11:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 12.50517945,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T11:30",
+          "origin": "2018-12-31T11:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 13.3639585,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T11:45",
+          "origin": "2018-12-31T11:30",
+          "actual_kwh": 4,
+          "forecast_kwh": 13.49002787,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T12:00",
+          "origin": "2018-12-31T11:45",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 8.826492491,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-31T12:15",
+          "origin": "2018-12-31T12:00",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 0.4643056979,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T12:30",
+          "origin": "2018-12-31T12:15",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 0.4643056979,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T12:45",
+          "origin": "2018-12-31T12:30",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 5.646716533,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-31T13:00",
+          "origin": "2018-12-31T12:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 4.828191947,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T13:15",
+          "origin": "2018-12-31T13:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 10.6264951,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T13:30",
+          "origin": "2018-12-31T13:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 14.68142318,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T13:45",
+          "origin": "2018-12-31T13:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 8.355271045,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T14:00",
+          "origin": "2018-12-31T13:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 7.937877284,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T14:15",
+          "origin": "2018-12-31T14:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 9.280166142,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T14:30",
+          "origin": "2018-12-31T14:15",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 11.06709512,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T14:45",
+          "origin": "2018-12-31T14:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 7.937877284,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T15:00",
+          "origin": "2018-12-31T14:45",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 8.321287289,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T15:15",
+          "origin": "2018-12-31T15:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 9.280166142,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-31T15:30",
+          "origin": "2018-12-31T15:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 11.51382701,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T15:45",
+          "origin": "2018-12-31T15:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 9.81627984,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:00",
+          "origin": "2018-12-31T15:45",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 12.66242237,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:15",
+          "origin": "2018-12-31T16:00",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 9.759040019,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T16:30",
+          "origin": "2018-12-31T16:15",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 10.11471019,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:45",
+          "origin": "2018-12-31T16:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 6.461302085,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-31T17:00",
+          "origin": "2018-12-31T16:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 6.07789208,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T17:15",
+          "origin": "2018-12-31T17:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 5.380342089,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T17:30",
+          "origin": "2018-12-31T17:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 2.833458179,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T17:45",
+          "origin": "2018-12-31T17:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 2.833458179,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T18:00",
+          "origin": "2018-12-31T17:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.394409051,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T18:15",
+          "origin": "2018-12-31T18:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 3.394409051,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T18:30",
+          "origin": "2018-12-31T18:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 3.394409051,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T18:45",
+          "origin": "2018-12-31T18:30",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 3.783783385,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T19:00",
+          "origin": "2018-12-31T18:45",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T19:15",
+          "origin": "2018-12-31T19:00",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 3.657714011,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T19:30",
+          "origin": "2018-12-31T19:15",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-31T19:45",
+          "origin": "2018-12-31T19:30",
+          "actual_kwh": 4.21,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T20:00",
+          "origin": "2018-12-31T19:45",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 4.21
+        },
+        {
+          "timestamp": "2018-12-31T20:15",
+          "origin": "2018-12-31T20:00",
+          "actual_kwh": 4.18,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T20:30",
+          "origin": "2018-12-31T20:15",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 4.041124016,
+          "persistence_kwh": 4.18
+        },
+        {
+          "timestamp": "2018-12-31T20:45",
+          "origin": "2018-12-31T20:30",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-31T21:00",
+          "origin": "2018-12-31T20:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T21:15",
+          "origin": "2018-12-31T21:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T21:30",
+          "origin": "2018-12-31T21:15",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T21:45",
+          "origin": "2018-12-31T21:30",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T22:00",
+          "origin": "2018-12-31T21:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.531225628,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:15",
+          "origin": "2018-12-31T22:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 3.948619389,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:30",
+          "origin": "2018-12-31T22:15",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 3.948619389,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T22:45",
+          "origin": "2018-12-31T22:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.093561379,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T23:00",
+          "origin": "2018-12-31T22:45",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T23:15",
+          "origin": "2018-12-31T23:00",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.85
+        },
+        {
+          "timestamp": "2018-12-31T23:30",
+          "origin": "2018-12-31T23:15",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T23:45",
+          "origin": "2018-12-31T23:30",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.219630753,
+          "persistence_kwh": 3.78
+        }
+      ],
+      "purged_boundary_rows": 0,
+      "training_last_target": "2018-08-28T16:30",
+      "selection_first_origin": "2018-08-28T16:30",
+      "selection_last_target": "2018-09-22T17:45",
+      "conformal_first_origin": "2018-09-22T17:45",
+      "conformal_last_target": "2018-10-21T09:15",
+      "holdout_first_origin": "2018-10-21T09:15",
+      "runtime_ms": 1230.201104
+    },
+    {
+      "minutes": 60,
+      "records": 35040,
+      "holdout": 6874,
+      "selected": "gradient_boost",
+      "models": [
+        {
+          "name": "persistence",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 12.24696919,
+            "rmse_kwh": 24.20136314,
+            "bias_kwh": 0.07450457952
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 12.41647076,
+            "rmse_kwh": 25.02702452,
+            "bias_kwh": -0.0005120744836
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "seasonal_24h",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 13.65390924,
+            "rmse_kwh": 25.28259985,
+            "bias_kwh": 0.7116444629
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 14.97834158,
+            "rmse_kwh": 27.57209658,
+            "bias_kwh": 0.2747017748
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "ridge",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 10.33466302,
+            "rmse_kwh": 16.3262212,
+            "bias_kwh": 0.2783000324
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 11.19815324,
+            "rmse_kwh": 17.60441644,
+            "bias_kwh": 0.6000034966
+          },
+          "train_ms": 3.322738
+        },
+        {
+          "name": "gradient_boost",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 7.543607551,
+            "rmse_kwh": 13.51959467,
+            "bias_kwh": 0.4737266066
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 8.962345834,
+            "rmse_kwh": 14.89437169,
+            "bias_kwh": 2.925701592
+          },
+          "train_ms": 346.430382
+        },
+        {
+          "name": "ridge_residual_boost",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 9.137246062,
+            "rmse_kwh": 14.62458069,
+            "bias_kwh": 0.4195825595
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 9.887991949,
+            "rmse_kwh": 15.66213028,
+            "bias_kwh": 0.7787156649
+          },
+          "train_ms": 194.399406
+        },
+        {
+          "name": "neural_mlp",
+          "selection": {
+            "n": 2402,
+            "mae_kwh": 7.994780566,
+            "rmse_kwh": 13.79044865,
+            "bias_kwh": -0.5071760248
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 9.586317334,
+            "rmse_kwh": 15.83200798,
+            "bias_kwh": 1.52355664
+          },
+          "train_ms": 356.872114
+        }
+      ],
+      "uncertainty": {
+        "nominal": 0.9,
+        "radius_kwh": 26.54746994,
+        "holdout_coverage": 0.9128600524
+      },
+      "trace": [
+        {
+          "timestamp": "2018-12-30T00:00",
+          "origin": "2018-12-29T23:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.014199431,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T00:15",
+          "origin": "2018-12-29T23:15",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 5.014199431,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T00:30",
+          "origin": "2018-12-29T23:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.014199431,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-30T00:45",
+          "origin": "2018-12-29T23:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T01:00",
+          "origin": "2018-12-30T00:00",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T01:15",
+          "origin": "2018-12-30T00:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-30T01:30",
+          "origin": "2018-12-30T00:30",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T01:45",
+          "origin": "2018-12-30T00:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-30T02:00",
+          "origin": "2018-12-30T01:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-30T02:15",
+          "origin": "2018-12-30T01:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T02:30",
+          "origin": "2018-12-30T01:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T02:45",
+          "origin": "2018-12-30T01:45",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-30T03:00",
+          "origin": "2018-12-30T02:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T03:15",
+          "origin": "2018-12-30T02:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T03:30",
+          "origin": "2018-12-30T02:30",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T03:45",
+          "origin": "2018-12-30T02:45",
+          "actual_kwh": 4.86,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T04:00",
+          "origin": "2018-12-30T03:00",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T04:15",
+          "origin": "2018-12-30T03:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T04:30",
+          "origin": "2018-12-30T03:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-30T04:45",
+          "origin": "2018-12-30T03:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 13.74466887,
+          "persistence_kwh": 4.86
+        },
+        {
+          "timestamp": "2018-12-30T05:00",
+          "origin": "2018-12-30T04:00",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.85
+        },
+        {
+          "timestamp": "2018-12-30T05:15",
+          "origin": "2018-12-30T04:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T05:30",
+          "origin": "2018-12-30T04:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T05:45",
+          "origin": "2018-12-30T04:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T06:00",
+          "origin": "2018-12-30T05:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T06:15",
+          "origin": "2018-12-30T05:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T06:30",
+          "origin": "2018-12-30T05:30",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:45",
+          "origin": "2018-12-30T05:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.645436737,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T07:00",
+          "origin": "2018-12-30T06:00",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 8.040303401,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T07:15",
+          "origin": "2018-12-30T06:15",
+          "actual_kwh": 4.36,
+          "forecast_kwh": 8.040303401,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T07:30",
+          "origin": "2018-12-30T06:30",
+          "actual_kwh": 4.97,
+          "forecast_kwh": 8.600796343,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T07:45",
+          "origin": "2018-12-30T06:45",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 8.600796343,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T08:00",
+          "origin": "2018-12-30T07:00",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 8.600796343,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T08:15",
+          "origin": "2018-12-30T07:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 23.97677282,
+          "persistence_kwh": 4.36
+        },
+        {
+          "timestamp": "2018-12-30T08:30",
+          "origin": "2018-12-30T07:30",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 23.97677282,
+          "persistence_kwh": 4.97
+        },
+        {
+          "timestamp": "2018-12-30T08:45",
+          "origin": "2018-12-30T07:45",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 15.87754068,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-30T09:00",
+          "origin": "2018-12-30T08:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 15.00704472,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T09:15",
+          "origin": "2018-12-30T08:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 15.00704472,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T09:30",
+          "origin": "2018-12-30T08:30",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 11.11139749,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T09:45",
+          "origin": "2018-12-30T08:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 11.11139749,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T10:00",
+          "origin": "2018-12-30T09:00",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T10:15",
+          "origin": "2018-12-30T09:15",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T10:30",
+          "origin": "2018-12-30T09:30",
+          "actual_kwh": 4,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T10:45",
+          "origin": "2018-12-30T09:45",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T11:00",
+          "origin": "2018-12-30T10:00",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 8.570301225,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T11:15",
+          "origin": "2018-12-30T10:15",
+          "actual_kwh": 4.28,
+          "forecast_kwh": 6.547807355,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T11:30",
+          "origin": "2018-12-30T10:30",
+          "actual_kwh": 4.61,
+          "forecast_kwh": 6.063271778,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T11:45",
+          "origin": "2018-12-30T10:45",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 8.431690731,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T12:00",
+          "origin": "2018-12-30T11:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.493883655,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T12:15",
+          "origin": "2018-12-30T11:15",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 6.916200218,
+          "persistence_kwh": 4.28
+        },
+        {
+          "timestamp": "2018-12-30T12:30",
+          "origin": "2018-12-30T11:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 6.420810984,
+          "persistence_kwh": 4.61
+        },
+        {
+          "timestamp": "2018-12-30T12:45",
+          "origin": "2018-12-30T11:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 6.420810984,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-30T13:00",
+          "origin": "2018-12-30T12:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 6.420810984,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T13:15",
+          "origin": "2018-12-30T12:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 11.11139749,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T13:30",
+          "origin": "2018-12-30T12:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.11139749,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T13:45",
+          "origin": "2018-12-30T12:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.11139749,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T14:00",
+          "origin": "2018-12-30T13:00",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T14:15",
+          "origin": "2018-12-30T13:15",
+          "actual_kwh": 4,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T14:30",
+          "origin": "2018-12-30T13:30",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T14:45",
+          "origin": "2018-12-30T13:45",
+          "actual_kwh": 4.82,
+          "forecast_kwh": 10.93872018,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T15:00",
+          "origin": "2018-12-30T14:00",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 11.52100427,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T15:15",
+          "origin": "2018-12-30T14:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 11.52100427,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T15:30",
+          "origin": "2018-12-30T14:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.52100427,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T15:45",
+          "origin": "2018-12-30T14:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 12.94332083,
+          "persistence_kwh": 4.82
+        },
+        {
+          "timestamp": "2018-12-30T16:00",
+          "origin": "2018-12-30T15:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 11.69368158,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T16:15",
+          "origin": "2018-12-30T15:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 8.172964254,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T16:30",
+          "origin": "2018-12-30T15:30",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 8.172964254,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T16:45",
+          "origin": "2018-12-30T15:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 8.137579791,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T17:00",
+          "origin": "2018-12-30T16:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 6.50138105,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T17:15",
+          "origin": "2018-12-30T16:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 3.933837068,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T17:30",
+          "origin": "2018-12-30T16:30",
+          "actual_kwh": 4,
+          "forecast_kwh": 3.235637044,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T17:45",
+          "origin": "2018-12-30T16:45",
+          "actual_kwh": 4.75,
+          "forecast_kwh": 3.235637044,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T18:00",
+          "origin": "2018-12-30T17:00",
+          "actual_kwh": 4.68,
+          "forecast_kwh": 3.235637044,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T18:15",
+          "origin": "2018-12-30T17:15",
+          "actual_kwh": 3.89,
+          "forecast_kwh": 3.235637044,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T18:30",
+          "origin": "2018-12-30T17:30",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 3.235637044,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T18:45",
+          "origin": "2018-12-30T17:45",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 5.356153631,
+          "persistence_kwh": 4.75
+        },
+        {
+          "timestamp": "2018-12-30T19:00",
+          "origin": "2018-12-30T18:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 5.356153631,
+          "persistence_kwh": 4.68
+        },
+        {
+          "timestamp": "2018-12-30T19:15",
+          "origin": "2018-12-30T18:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.57003581,
+          "persistence_kwh": 3.89
+        },
+        {
+          "timestamp": "2018-12-30T19:30",
+          "origin": "2018-12-30T18:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.742713127,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-30T19:45",
+          "origin": "2018-12-30T18:45",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 5.742713127,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T20:00",
+          "origin": "2018-12-30T19:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.742713127,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T20:15",
+          "origin": "2018-12-30T19:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 5.769160839,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T20:30",
+          "origin": "2018-12-30T19:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.596483521,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T20:45",
+          "origin": "2018-12-30T19:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.57003581,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T21:00",
+          "origin": "2018-12-30T20:00",
+          "actual_kwh": 4.32,
+          "forecast_kwh": 5.57003581,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T21:15",
+          "origin": "2018-12-30T20:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T21:30",
+          "origin": "2018-12-30T20:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T21:45",
+          "origin": "2018-12-30T20:45",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-30T22:00",
+          "origin": "2018-12-30T21:00",
+          "actual_kwh": 4,
+          "forecast_kwh": 6.410068282,
+          "persistence_kwh": 4.32
+        },
+        {
+          "timestamp": "2018-12-30T22:15",
+          "origin": "2018-12-30T21:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-30T22:30",
+          "origin": "2018-12-30T21:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 4.987751719,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-30T22:45",
+          "origin": "2018-12-30T21:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T23:00",
+          "origin": "2018-12-30T22:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T23:15",
+          "origin": "2018-12-30T22:15",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T23:30",
+          "origin": "2018-12-30T22:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-30T23:45",
+          "origin": "2018-12-30T22:45",
+          "actual_kwh": 2.92,
+          "forecast_kwh": 5.160429037,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-31T00:00",
+          "origin": "2018-12-30T23:00",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 5.953289688,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T00:15",
+          "origin": "2018-12-30T23:15",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T00:30",
+          "origin": "2018-12-30T23:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T00:45",
+          "origin": "2018-12-30T23:45",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 2.92
+        },
+        {
+          "timestamp": "2018-12-31T01:00",
+          "origin": "2018-12-31T00:00",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T01:15",
+          "origin": "2018-12-31T00:15",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T01:30",
+          "origin": "2018-12-31T00:30",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T01:45",
+          "origin": "2018-12-31T00:45",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T02:00",
+          "origin": "2018-12-31T01:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 5.953289688,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T02:15",
+          "origin": "2018-12-31T01:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 5.953289688,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T02:30",
+          "origin": "2018-12-31T01:30",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T02:45",
+          "origin": "2018-12-31T01:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 6.438297389,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T03:00",
+          "origin": "2018-12-31T02:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 6.438297389,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T03:15",
+          "origin": "2018-12-31T02:15",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 6.438297389,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T03:30",
+          "origin": "2018-12-31T02:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 6.438297389,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T03:45",
+          "origin": "2018-12-31T02:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 6.216932954,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T04:00",
+          "origin": "2018-12-31T03:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T04:15",
+          "origin": "2018-12-31T03:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T04:30",
+          "origin": "2018-12-31T03:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T04:45",
+          "origin": "2018-12-31T03:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 6.750782012,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T05:00",
+          "origin": "2018-12-31T04:00",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T05:15",
+          "origin": "2018-12-31T04:15",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 6.750782012,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T05:30",
+          "origin": "2018-12-31T04:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 6.750782012,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T05:45",
+          "origin": "2018-12-31T04:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 6.750782012,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T06:00",
+          "origin": "2018-12-31T05:00",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 6.750782012,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T06:15",
+          "origin": "2018-12-31T05:15",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T06:30",
+          "origin": "2018-12-31T05:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T06:45",
+          "origin": "2018-12-31T05:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 6.190485242,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T07:00",
+          "origin": "2018-12-31T06:00",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 8.987977259,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T07:15",
+          "origin": "2018-12-31T06:15",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 6.619558306,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T07:30",
+          "origin": "2018-12-31T06:30",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 7.180051248,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T07:45",
+          "origin": "2018-12-31T06:45",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 9.5484702,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T08:00",
+          "origin": "2018-12-31T07:00",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 10.10876697,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T08:15",
+          "origin": "2018-12-31T07:15",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 27.10330224,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T08:30",
+          "origin": "2018-12-31T07:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 46.39146788,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T08:45",
+          "origin": "2018-12-31T07:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 50.73138789,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T09:00",
+          "origin": "2018-12-31T08:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 49.86089192,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T09:15",
+          "origin": "2018-12-31T08:15",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 50.73138789,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-31T09:30",
+          "origin": "2018-12-31T08:30",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 42.96273055,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T09:45",
+          "origin": "2018-12-31T08:45",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 44.02283302,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T10:00",
+          "origin": "2018-12-31T09:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 37.19262748,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T10:15",
+          "origin": "2018-12-31T09:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 37.19262748,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T10:30",
+          "origin": "2018-12-31T09:30",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 37.19262748,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-31T10:45",
+          "origin": "2018-12-31T09:45",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 37.19262748,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T11:00",
+          "origin": "2018-12-31T10:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 37.78102894,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T11:15",
+          "origin": "2018-12-31T10:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 30.34040154,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-31T11:30",
+          "origin": "2018-12-31T10:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 37.36725036,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T11:45",
+          "origin": "2018-12-31T10:45",
+          "actual_kwh": 4,
+          "forecast_kwh": 37.75305598,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T12:00",
+          "origin": "2018-12-31T11:00",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 24.77168048,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T12:15",
+          "origin": "2018-12-31T11:15",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 15.25728636,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T12:30",
+          "origin": "2018-12-31T11:30",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 16.74451046,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T12:45",
+          "origin": "2018-12-31T11:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 16.74451046,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-31T13:00",
+          "origin": "2018-12-31T12:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 16.57183314,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T13:15",
+          "origin": "2018-12-31T12:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 31.04988754,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T13:30",
+          "origin": "2018-12-31T12:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 42.95732302,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-31T13:45",
+          "origin": "2018-12-31T12:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 30.66226809,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T14:00",
+          "origin": "2018-12-31T13:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 30.66226809,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T14:15",
+          "origin": "2018-12-31T13:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 32.35345782,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T14:30",
+          "origin": "2018-12-31T13:30",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 38.8411314,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T14:45",
+          "origin": "2018-12-31T13:45",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 28.12117182,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T15:00",
+          "origin": "2018-12-31T14:00",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 31.07187486,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T15:15",
+          "origin": "2018-12-31T14:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 31.87563945,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T15:30",
+          "origin": "2018-12-31T14:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 41.33692379,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T15:45",
+          "origin": "2018-12-31T14:45",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 35.3919975,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:00",
+          "origin": "2018-12-31T15:00",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 36.71551894,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-31T16:15",
+          "origin": "2018-12-31T15:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 19.62742033,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T16:30",
+          "origin": "2018-12-31T15:30",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 26.93473441,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:45",
+          "origin": "2018-12-31T15:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 18.04014655,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T17:00",
+          "origin": "2018-12-31T16:00",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 16.98004408,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T17:15",
+          "origin": "2018-12-31T16:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 11.94737933,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T17:30",
+          "origin": "2018-12-31T16:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 6.386041163,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-31T17:45",
+          "origin": "2018-12-31T16:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 5.852192105,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T18:00",
+          "origin": "2018-12-31T17:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.852192105,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T18:15",
+          "origin": "2018-12-31T17:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 5.825744393,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T18:30",
+          "origin": "2018-12-31T17:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.825744393,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T18:45",
+          "origin": "2018-12-31T17:45",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 6.351267101,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T19:00",
+          "origin": "2018-12-31T18:00",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 6.351267101,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T19:15",
+          "origin": "2018-12-31T18:15",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 6.351267101,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T19:30",
+          "origin": "2018-12-31T18:30",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 6.91156387,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T19:45",
+          "origin": "2018-12-31T18:45",
+          "actual_kwh": 4.21,
+          "forecast_kwh": 6.91156387,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T20:00",
+          "origin": "2018-12-31T19:00",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 6.351267101,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T20:15",
+          "origin": "2018-12-31T19:15",
+          "actual_kwh": 4.18,
+          "forecast_kwh": 6.91156387,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-31T20:30",
+          "origin": "2018-12-31T19:30",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 7.084241188,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T20:45",
+          "origin": "2018-12-31T19:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.741394111,
+          "persistence_kwh": 4.21
+        },
+        {
+          "timestamp": "2018-12-31T21:00",
+          "origin": "2018-12-31T20:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.595164506,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T21:15",
+          "origin": "2018-12-31T20:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.159110021,
+          "persistence_kwh": 4.18
+        },
+        {
+          "timestamp": "2018-12-31T21:30",
+          "origin": "2018-12-31T20:30",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 5.159110021,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-31T21:45",
+          "origin": "2018-12-31T20:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.159110021,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:00",
+          "origin": "2018-12-31T21:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.159110021,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:15",
+          "origin": "2018-12-31T21:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.159110021,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:30",
+          "origin": "2018-12-31T21:30",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 4.986432704,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T22:45",
+          "origin": "2018-12-31T21:45",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T23:00",
+          "origin": "2018-12-31T22:00",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T23:15",
+          "origin": "2018-12-31T22:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T23:30",
+          "origin": "2018-12-31T22:30",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T23:45",
+          "origin": "2018-12-31T22:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.780612371,
+          "persistence_kwh": 3.82
+        }
+      ],
+      "purged_boundary_rows": 9,
+      "training_last_target": "2018-08-28T15:45",
+      "selection_first_origin": "2018-08-28T15:45",
+      "selection_last_target": "2018-09-22T17:00",
+      "conformal_first_origin": "2018-09-22T17:00",
+      "conformal_last_target": "2018-10-21T08:30",
+      "holdout_first_origin": "2018-10-21T08:30",
+      "runtime_ms": 975.683901
+    },
+    {
+      "minutes": 240,
+      "records": 35040,
+      "holdout": 6874,
+      "selected": "gradient_boost",
+      "models": [
+        {
+          "name": "persistence",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 23.33294979,
+            "rmse_kwh": 36.11303852,
+            "bias_kwh": 0.2590585774
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 23.26397149,
+            "rmse_kwh": 37.70857631,
+            "bias_kwh": -0.001661332557
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "seasonal_24h",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 13.69096234,
+            "rmse_kwh": 25.33607112,
+            "bias_kwh": 0.6837154812
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 14.97834158,
+            "rmse_kwh": 27.57209658,
+            "bias_kwh": 0.2747017748
+          },
+          "train_ms": 0
+        },
+        {
+          "name": "ridge",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 11.55898,
+            "rmse_kwh": 17.36190349,
+            "bias_kwh": 1.795157218
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 13.43969803,
+            "rmse_kwh": 19.61103036,
+            "bias_kwh": 3.246272094
+          },
+          "train_ms": 3.330499
+        },
+        {
+          "name": "gradient_boost",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 8.435364847,
+            "rmse_kwh": 14.74773523,
+            "bias_kwh": -0.1867356189
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 12.19182549,
+            "rmse_kwh": 19.67930846,
+            "bias_kwh": 4.479444766
+          },
+          "train_ms": 342.848767
+        },
+        {
+          "name": "ridge_residual_boost",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 10.59805115,
+            "rmse_kwh": 16.56444371,
+            "bias_kwh": 1.934813846
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 13.2608895,
+            "rmse_kwh": 19.26373794,
+            "bias_kwh": 4.7380281
+          },
+          "train_ms": 218.586869
+        },
+        {
+          "name": "neural_mlp",
+          "selection": {
+            "n": 2390,
+            "mae_kwh": 9.525973166,
+            "rmse_kwh": 15.64275714,
+            "bias_kwh": 0.6990145964
+          },
+          "holdout": {
+            "n": 6874,
+            "mae_kwh": 13.68596657,
+            "rmse_kwh": 20.38219279,
+            "bias_kwh": 5.254907842
+          },
+          "train_ms": 379.056214
+        }
+      ],
+      "uncertainty": {
+        "nominal": 0.9,
+        "radius_kwh": 35.66625902,
+        "holdout_coverage": 0.9163514693
+      },
+      "trace": [
+        {
+          "timestamp": "2018-12-30T00:00",
+          "origin": "2018-12-29T20:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 3.507189451,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-30T00:15",
+          "origin": "2018-12-29T20:15",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 4.317427523,
+          "persistence_kwh": 4.36
+        },
+        {
+          "timestamp": "2018-12-30T00:30",
+          "origin": "2018-12-29T20:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 4.317427523,
+          "persistence_kwh": 4.28
+        },
+        {
+          "timestamp": "2018-12-30T00:45",
+          "origin": "2018-12-29T20:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 5.388675714,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-30T01:00",
+          "origin": "2018-12-29T21:00",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T01:15",
+          "origin": "2018-12-29T21:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-30T01:30",
+          "origin": "2018-12-29T21:30",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.85
+        },
+        {
+          "timestamp": "2018-12-30T01:45",
+          "origin": "2018-12-29T21:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T02:00",
+          "origin": "2018-12-29T22:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T02:15",
+          "origin": "2018-12-29T22:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T02:30",
+          "origin": "2018-12-29T22:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T02:45",
+          "origin": "2018-12-29T22:45",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T03:00",
+          "origin": "2018-12-29T23:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T03:15",
+          "origin": "2018-12-29T23:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.236244647,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T03:30",
+          "origin": "2018-12-29T23:30",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 5.06189788,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-30T03:45",
+          "origin": "2018-12-29T23:45",
+          "actual_kwh": 4.86,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T04:00",
+          "origin": "2018-12-30T00:00",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T04:15",
+          "origin": "2018-12-30T00:15",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.399839677,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-30T04:30",
+          "origin": "2018-12-30T00:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 5.399839677,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T04:45",
+          "origin": "2018-12-30T00:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-30T05:00",
+          "origin": "2018-12-30T01:00",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 5.399839677,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-30T05:15",
+          "origin": "2018-12-30T01:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T05:30",
+          "origin": "2018-12-30T01:30",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T05:45",
+          "origin": "2018-12-30T01:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.073061843,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-30T06:00",
+          "origin": "2018-12-30T02:00",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 5.24740861,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:15",
+          "origin": "2018-12-30T02:15",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 9.36360558,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T06:30",
+          "origin": "2018-12-30T02:30",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 9.36360558,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T06:45",
+          "origin": "2018-12-30T02:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 13.71955127,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T07:00",
+          "origin": "2018-12-30T03:00",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 13.71955127,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T07:15",
+          "origin": "2018-12-30T03:15",
+          "actual_kwh": 4.36,
+          "forecast_kwh": 13.71955127,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T07:30",
+          "origin": "2018-12-30T03:30",
+          "actual_kwh": 4.97,
+          "forecast_kwh": 13.87198233,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-30T07:45",
+          "origin": "2018-12-30T03:45",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 13.87198233,
+          "persistence_kwh": 4.86
+        },
+        {
+          "timestamp": "2018-12-30T08:00",
+          "origin": "2018-12-30T04:00",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 13.87198233,
+          "persistence_kwh": 3.85
+        },
+        {
+          "timestamp": "2018-12-30T08:15",
+          "origin": "2018-12-30T04:15",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 18.29635029,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T08:30",
+          "origin": "2018-12-30T04:30",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 18.2783136,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T08:45",
+          "origin": "2018-12-30T04:45",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T09:00",
+          "origin": "2018-12-30T05:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T09:15",
+          "origin": "2018-12-30T05:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T09:30",
+          "origin": "2018-12-30T05:30",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T09:45",
+          "origin": "2018-12-30T05:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T10:00",
+          "origin": "2018-12-30T06:00",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T10:15",
+          "origin": "2018-12-30T06:15",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T10:30",
+          "origin": "2018-12-30T06:30",
+          "actual_kwh": 4,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-30T10:45",
+          "origin": "2018-12-30T06:45",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 22.84164029,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-30T11:00",
+          "origin": "2018-12-30T07:00",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 15.68589551,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-30T11:15",
+          "origin": "2018-12-30T07:15",
+          "actual_kwh": 4.28,
+          "forecast_kwh": 20.48605213,
+          "persistence_kwh": 4.36
+        },
+        {
+          "timestamp": "2018-12-30T11:30",
+          "origin": "2018-12-30T07:30",
+          "actual_kwh": 4.61,
+          "forecast_kwh": 15.68589551,
+          "persistence_kwh": 4.97
+        },
+        {
+          "timestamp": "2018-12-30T11:45",
+          "origin": "2018-12-30T07:45",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 22.99407136,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-30T12:00",
+          "origin": "2018-12-30T08:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 19.16707062,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T12:15",
+          "origin": "2018-12-30T08:15",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 19.16707062,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T12:30",
+          "origin": "2018-12-30T08:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 16.37377195,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-30T12:45",
+          "origin": "2018-12-30T08:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 16.37377195,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-30T13:00",
+          "origin": "2018-12-30T09:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 15.49112103,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T13:15",
+          "origin": "2018-12-30T09:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 15.49112103,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T13:30",
+          "origin": "2018-12-30T09:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 14.61149005,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T13:45",
+          "origin": "2018-12-30T09:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 14.61149005,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T14:00",
+          "origin": "2018-12-30T10:00",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 14.61149005,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T14:15",
+          "origin": "2018-12-30T10:15",
+          "actual_kwh": 4,
+          "forecast_kwh": 14.61149005,
+          "persistence_kwh": 3.38
+        },
+        {
+          "timestamp": "2018-12-30T14:30",
+          "origin": "2018-12-30T10:30",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 14.76392112,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T14:45",
+          "origin": "2018-12-30T10:45",
+          "actual_kwh": 4.82,
+          "forecast_kwh": 14.76392112,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T15:00",
+          "origin": "2018-12-30T11:00",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 16.50089307,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T15:15",
+          "origin": "2018-12-30T11:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 16.50089307,
+          "persistence_kwh": 4.28
+        },
+        {
+          "timestamp": "2018-12-30T15:30",
+          "origin": "2018-12-30T11:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 16.50089307,
+          "persistence_kwh": 4.61
+        },
+        {
+          "timestamp": "2018-12-30T15:45",
+          "origin": "2018-12-30T11:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 14.55108061,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-30T16:00",
+          "origin": "2018-12-30T12:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 14.55108061,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T16:15",
+          "origin": "2018-12-30T12:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T16:30",
+          "origin": "2018-12-30T12:30",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-30T16:45",
+          "origin": "2018-12-30T12:45",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T17:00",
+          "origin": "2018-12-30T13:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T17:15",
+          "origin": "2018-12-30T13:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T17:30",
+          "origin": "2018-12-30T13:30",
+          "actual_kwh": 4,
+          "forecast_kwh": 11.53179084,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T17:45",
+          "origin": "2018-12-30T13:45",
+          "actual_kwh": 4.75,
+          "forecast_kwh": 9.888226111,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T18:00",
+          "origin": "2018-12-30T14:00",
+          "actual_kwh": 4.68,
+          "forecast_kwh": 10.04065718,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T18:15",
+          "origin": "2018-12-30T14:15",
+          "actual_kwh": 3.89,
+          "forecast_kwh": 5.924460208,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T18:30",
+          "origin": "2018-12-30T14:30",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 5.924460208,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-30T18:45",
+          "origin": "2018-12-30T14:45",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 5.924460208,
+          "persistence_kwh": 4.82
+        },
+        {
+          "timestamp": "2018-12-30T19:00",
+          "origin": "2018-12-30T15:00",
+          "actual_kwh": 3.28,
+          "forecast_kwh": 5.772029141,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-30T19:15",
+          "origin": "2018-12-30T15:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.772029141,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T19:30",
+          "origin": "2018-12-30T15:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.772029141,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T19:45",
+          "origin": "2018-12-30T15:45",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 5.772029141,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T20:00",
+          "origin": "2018-12-30T16:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 5.772029141,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T20:15",
+          "origin": "2018-12-30T16:15",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 4.70078095,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-30T20:30",
+          "origin": "2018-12-30T16:30",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 4.70078095,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-30T20:45",
+          "origin": "2018-12-30T16:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 5.547269374,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T21:00",
+          "origin": "2018-12-30T17:00",
+          "actual_kwh": 4.32,
+          "forecast_kwh": 5.547269374,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T21:15",
+          "origin": "2018-12-30T17:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-30T21:30",
+          "origin": "2018-12-30T17:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 3.96272849,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-30T21:45",
+          "origin": "2018-12-30T17:45",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 3.96272849,
+          "persistence_kwh": 4.75
+        },
+        {
+          "timestamp": "2018-12-30T22:00",
+          "origin": "2018-12-30T18:00",
+          "actual_kwh": 4,
+          "forecast_kwh": 3.96272849,
+          "persistence_kwh": 4.68
+        },
+        {
+          "timestamp": "2018-12-30T22:15",
+          "origin": "2018-12-30T18:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.89
+        },
+        {
+          "timestamp": "2018-12-30T22:30",
+          "origin": "2018-12-30T18:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-30T22:45",
+          "origin": "2018-12-30T18:45",
+          "actual_kwh": 3.1,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-30T23:00",
+          "origin": "2018-12-30T19:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.28
+        },
+        {
+          "timestamp": "2018-12-30T23:15",
+          "origin": "2018-12-30T19:15",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T23:30",
+          "origin": "2018-12-30T19:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 3.810297423,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-30T23:45",
+          "origin": "2018-12-30T19:45",
+          "actual_kwh": 2.92,
+          "forecast_kwh": 4.578437642,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-31T00:00",
+          "origin": "2018-12-30T20:00",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 10.44178615,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T00:15",
+          "origin": "2018-12-30T20:15",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T00:30",
+          "origin": "2018-12-30T20:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T00:45",
+          "origin": "2018-12-30T20:45",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 11.25202422,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T01:00",
+          "origin": "2018-12-30T21:00",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 11.25202422,
+          "persistence_kwh": 4.32
+        },
+        {
+          "timestamp": "2018-12-31T01:15",
+          "origin": "2018-12-30T21:15",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 11.25202422,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T01:30",
+          "origin": "2018-12-30T21:30",
+          "actual_kwh": 3.71,
+          "forecast_kwh": 11.25202422,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T01:45",
+          "origin": "2018-12-30T21:45",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T02:00",
+          "origin": "2018-12-30T22:00",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-31T02:15",
+          "origin": "2018-12-30T22:15",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-31T02:30",
+          "origin": "2018-12-30T22:30",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 10.92524638,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T02:45",
+          "origin": "2018-12-30T22:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 11.09959315,
+          "persistence_kwh": 3.1
+        },
+        {
+          "timestamp": "2018-12-31T03:00",
+          "origin": "2018-12-30T23:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 10.92524638,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T03:15",
+          "origin": "2018-12-30T23:15",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 9.979201358,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T03:30",
+          "origin": "2018-12-30T23:30",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 9.979201358,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T03:45",
+          "origin": "2018-12-30T23:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 8.747320609,
+          "persistence_kwh": 2.92
+        },
+        {
+          "timestamp": "2018-12-31T04:00",
+          "origin": "2018-12-31T00:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 10.14534663,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T04:15",
+          "origin": "2018-12-31T00:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 10.13810766,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T04:30",
+          "origin": "2018-12-31T00:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 9.992915568,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T04:45",
+          "origin": "2018-12-31T00:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 10.13810766,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T05:00",
+          "origin": "2018-12-31T01:00",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 9.992915568,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T05:15",
+          "origin": "2018-12-31T01:15",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 9.992915568,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T05:30",
+          "origin": "2018-12-31T01:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 9.992915568,
+          "persistence_kwh": 3.71
+        },
+        {
+          "timestamp": "2018-12-31T05:45",
+          "origin": "2018-12-31T01:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 9.992915568,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T06:00",
+          "origin": "2018-12-31T02:00",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 9.818568801,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T06:15",
+          "origin": "2018-12-31T02:15",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 13.93476577,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T06:30",
+          "origin": "2018-12-31T02:30",
+          "actual_kwh": 2.99,
+          "forecast_kwh": 14.10911254,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T06:45",
+          "origin": "2018-12-31T02:45",
+          "actual_kwh": 3.02,
+          "forecast_kwh": 18.33538133,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T07:00",
+          "origin": "2018-12-31T03:00",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 18.89309376,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T07:15",
+          "origin": "2018-12-31T03:15",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 11.02720549,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T07:30",
+          "origin": "2018-12-31T03:30",
+          "actual_kwh": 2.95,
+          "forecast_kwh": 11.58491791,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T07:45",
+          "origin": "2018-12-31T03:45",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 19.04552482,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T08:00",
+          "origin": "2018-12-31T04:00",
+          "actual_kwh": 3.64,
+          "forecast_kwh": 18.89309376,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T08:15",
+          "origin": "2018-12-31T04:15",
+          "actual_kwh": 3.6,
+          "forecast_kwh": 30.11905054,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T08:30",
+          "origin": "2018-12-31T04:30",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 90.62752526,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T08:45",
+          "origin": "2018-12-31T04:45",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 95.19085195,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T09:00",
+          "origin": "2018-12-31T05:00",
+          "actual_kwh": 3.06,
+          "forecast_kwh": 96.28932804,
+          "persistence_kwh": 3.78
+        },
+        {
+          "timestamp": "2018-12-31T09:15",
+          "origin": "2018-12-31T05:15",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 96.13689697,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T09:30",
+          "origin": "2018-12-31T05:30",
+          "actual_kwh": 3.13,
+          "forecast_kwh": 95.57918455,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T09:45",
+          "origin": "2018-12-31T05:45",
+          "actual_kwh": 3.17,
+          "forecast_kwh": 95.57918455,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T10:00",
+          "origin": "2018-12-31T06:00",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 94.96910951,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T10:15",
+          "origin": "2018-12-31T06:15",
+          "actual_kwh": 3.2,
+          "forecast_kwh": 94.96910951,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T10:30",
+          "origin": "2018-12-31T06:30",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 94.96910951,
+          "persistence_kwh": 2.99
+        },
+        {
+          "timestamp": "2018-12-31T10:45",
+          "origin": "2018-12-31T06:45",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 94.96910951,
+          "persistence_kwh": 3.02
+        },
+        {
+          "timestamp": "2018-12-31T11:00",
+          "origin": "2018-12-31T07:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 95.52752329,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T11:15",
+          "origin": "2018-12-31T07:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 88.21864609,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T11:30",
+          "origin": "2018-12-31T07:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 87.13083672,
+          "persistence_kwh": 2.95
+        },
+        {
+          "timestamp": "2018-12-31T11:45",
+          "origin": "2018-12-31T07:45",
+          "actual_kwh": 4,
+          "forecast_kwh": 95.14915606,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T12:00",
+          "origin": "2018-12-31T08:00",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 72.26796817,
+          "persistence_kwh": 3.64
+        },
+        {
+          "timestamp": "2018-12-31T12:15",
+          "origin": "2018-12-31T08:15",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 26.4692632,
+          "persistence_kwh": 3.6
+        },
+        {
+          "timestamp": "2018-12-31T12:30",
+          "origin": "2018-12-31T08:30",
+          "actual_kwh": 4.1,
+          "forecast_kwh": 23.67666589,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T12:45",
+          "origin": "2018-12-31T08:45",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 23.67596453,
+          "persistence_kwh": 3.74
+        },
+        {
+          "timestamp": "2018-12-31T13:00",
+          "origin": "2018-12-31T09:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 22.79331362,
+          "persistence_kwh": 3.06
+        },
+        {
+          "timestamp": "2018-12-31T13:15",
+          "origin": "2018-12-31T09:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 50.57326288,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T13:30",
+          "origin": "2018-12-31T09:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 86.76657476,
+          "persistence_kwh": 3.13
+        },
+        {
+          "timestamp": "2018-12-31T13:45",
+          "origin": "2018-12-31T09:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 49.6936319,
+          "persistence_kwh": 3.17
+        },
+        {
+          "timestamp": "2018-12-31T14:00",
+          "origin": "2018-12-31T10:00",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 49.6936319,
+          "persistence_kwh": 3.24
+        },
+        {
+          "timestamp": "2018-12-31T14:15",
+          "origin": "2018-12-31T10:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 67.7123876,
+          "persistence_kwh": 3.2
+        },
+        {
+          "timestamp": "2018-12-31T14:30",
+          "origin": "2018-12-31T10:30",
+          "actual_kwh": 3.56,
+          "forecast_kwh": 88.05917781,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T14:45",
+          "origin": "2018-12-31T10:45",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 42.53788713,
+          "persistence_kwh": 3.67
+        },
+        {
+          "timestamp": "2018-12-31T15:00",
+          "origin": "2018-12-31T11:00",
+          "actual_kwh": 3.53,
+          "forecast_kwh": 51.97534929,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T15:15",
+          "origin": "2018-12-31T11:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 69.05633947,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T15:30",
+          "origin": "2018-12-31T11:30",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 86.76657476,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T15:45",
+          "origin": "2018-12-31T11:45",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 67.25895808,
+          "persistence_kwh": 4
+        },
+        {
+          "timestamp": "2018-12-31T16:00",
+          "origin": "2018-12-31T12:00",
+          "actual_kwh": 4.03,
+          "forecast_kwh": 85.12162444,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T16:15",
+          "origin": "2018-12-31T12:15",
+          "actual_kwh": 4.07,
+          "forecast_kwh": 83.15608975,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T16:30",
+          "origin": "2018-12-31T12:30",
+          "actual_kwh": 3.92,
+          "forecast_kwh": 84.14383066,
+          "persistence_kwh": 4.1
+        },
+        {
+          "timestamp": "2018-12-31T16:45",
+          "origin": "2018-12-31T12:45",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 64.2396683,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T17:00",
+          "origin": "2018-12-31T13:00",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 64.2396683,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T17:15",
+          "origin": "2018-12-31T13:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 47.15867812,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T17:30",
+          "origin": "2018-12-31T13:30",
+          "actual_kwh": 3.31,
+          "forecast_kwh": 23.97871442,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T17:45",
+          "origin": "2018-12-31T13:45",
+          "actual_kwh": 3.46,
+          "forecast_kwh": 17.52341523,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T18:00",
+          "origin": "2018-12-31T14:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 17.52341523,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T18:15",
+          "origin": "2018-12-31T14:15",
+          "actual_kwh": 3.35,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T18:30",
+          "origin": "2018-12-31T14:30",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 3.56
+        },
+        {
+          "timestamp": "2018-12-31T18:45",
+          "origin": "2018-12-31T14:45",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 17.94334826,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T19:00",
+          "origin": "2018-12-31T15:00",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 3.53
+        },
+        {
+          "timestamp": "2018-12-31T19:15",
+          "origin": "2018-12-31T15:15",
+          "actual_kwh": 3.96,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T19:30",
+          "origin": "2018-12-31T15:30",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 17.94334826,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T19:45",
+          "origin": "2018-12-31T15:45",
+          "actual_kwh": 4.21,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T20:00",
+          "origin": "2018-12-31T16:00",
+          "actual_kwh": 4.14,
+          "forecast_kwh": 17.94334826,
+          "persistence_kwh": 4.03
+        },
+        {
+          "timestamp": "2018-12-31T20:15",
+          "origin": "2018-12-31T16:15",
+          "actual_kwh": 4.18,
+          "forecast_kwh": 17.94334826,
+          "persistence_kwh": 4.07
+        },
+        {
+          "timestamp": "2018-12-31T20:30",
+          "origin": "2018-12-31T16:30",
+          "actual_kwh": 3.38,
+          "forecast_kwh": 17.79091719,
+          "persistence_kwh": 3.92
+        },
+        {
+          "timestamp": "2018-12-31T20:45",
+          "origin": "2018-12-31T16:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 14.51046322,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T21:00",
+          "origin": "2018-12-31T17:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 13.43921503,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T21:15",
+          "origin": "2018-12-31T17:15",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T21:30",
+          "origin": "2018-12-31T17:30",
+          "actual_kwh": 3.49,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.31
+        },
+        {
+          "timestamp": "2018-12-31T21:45",
+          "origin": "2018-12-31T17:45",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.46
+        },
+        {
+          "timestamp": "2018-12-31T22:00",
+          "origin": "2018-12-31T18:00",
+          "actual_kwh": 3.42,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.42
+        },
+        {
+          "timestamp": "2018-12-31T22:15",
+          "origin": "2018-12-31T18:15",
+          "actual_kwh": 3.24,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.35
+        },
+        {
+          "timestamp": "2018-12-31T22:30",
+          "origin": "2018-12-31T18:30",
+          "actual_kwh": 3.67,
+          "forecast_kwh": 9.826076994,
+          "persistence_kwh": 3.82
+        },
+        {
+          "timestamp": "2018-12-31T22:45",
+          "origin": "2018-12-31T18:45",
+          "actual_kwh": 3.82,
+          "forecast_kwh": 9.826076994,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T23:00",
+          "origin": "2018-12-31T19:00",
+          "actual_kwh": 3.85,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 3.49
+        },
+        {
+          "timestamp": "2018-12-31T23:15",
+          "origin": "2018-12-31T19:15",
+          "actual_kwh": 3.74,
+          "forecast_kwh": 9.826076994,
+          "persistence_kwh": 3.96
+        },
+        {
+          "timestamp": "2018-12-31T23:30",
+          "origin": "2018-12-31T19:30",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 9.673645927,
+          "persistence_kwh": 4.14
+        },
+        {
+          "timestamp": "2018-12-31T23:45",
+          "origin": "2018-12-31T19:45",
+          "actual_kwh": 3.78,
+          "forecast_kwh": 10.44178615,
+          "persistence_kwh": 4.21
+        }
+      ],
+      "purged_boundary_rows": 45,
+      "training_last_target": "2018-08-28T12:45",
+      "selection_first_origin": "2018-08-28T12:45",
+      "selection_last_target": "2018-09-22T14:00",
+      "conformal_first_origin": "2018-09-22T14:00",
+      "conformal_last_target": "2018-10-21T05:30",
+      "holdout_first_origin": "2018-10-21T05:30",
+      "runtime_ms": 1007.731649
+    }
+  ],
+  "scope": "Measured independent native training runs; no cross-seed/horizon averaging or holdout model selection."
+}

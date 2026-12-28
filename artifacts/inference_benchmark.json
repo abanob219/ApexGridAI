@@ -1,0 +1,12 @@
+{
+  "model": "neural_mlp",
+  "predictions_per_run": 100000,
+  "elapsed_seconds": [
+    0.2577944889999344,
+    0.24601649199985332,
+    0.24442592000013974
+  ],
+  "median_seconds": 0.24601649199985332,
+  "median_rows_per_second": 406476.8145708688,
+  "scope": "fixed synthetic snapshot; in-process model reuse, includes CSV parse and JSON output; CPU/environment specific"
+}

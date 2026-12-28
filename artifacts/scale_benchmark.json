@@ -1,0 +1,14 @@
+{
+  "seed": 123,
+  "buildings": 40,
+  "days": 730,
+  "rows": 694080,
+  "holdout_rows": 139200,
+  "selected_model": "neural_mlp",
+  "normal_holdout_mae_kw": 3.591166093,
+  "baseline_mae_kw": 12.00769718,
+  "empirical_normal_coverage": 0.9045351967,
+  "elapsed_seconds": 63.25431917300011,
+  "scope": "synthetic maximum CLI configuration measured locally",
+  "peak_rss_kib": 432064
+}
