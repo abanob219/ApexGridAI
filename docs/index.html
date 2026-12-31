@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ApexGridAI research portfolio: an offline interactive battery optimization demonstration.">
+<title>ApexGridAI | Battery Dispatch Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151e;--panel:#132430;--line:#2a414d;--text:#e9f3f7;--muted:#a9bfcb;--cyan:#47dbca;--amber:#ffd479;--blue:#86afff;--danger:#ffa9a9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#173c42,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}a{color:var(--cyan);text-underline-offset:3px}header,main,footer{width:min(1200px,calc(100% - 32px));margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:12px}.brand{font-size:19px;font-weight:800;letter-spacing:-.5px}.tag{display:inline-block;color:var(--cyan);border:1px solid #368b82;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.35px}h1{font-size:clamp(33px,5vw,60px);line-height:1.03;letter-spacing:-.035em;margin:16px 0}h2{font-size:20px;letter-spacing:-.02em;margin:0 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.hero{padding:20px 0 36px}.hero p{max-width:870px;font-size:17px;color:var(--muted)}.callout{border:1px solid #347c79;background:#14383b;border-radius:12px;padding:13px 16px;margin:12px 0 20px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}.metric,.panel{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:20px}.metric strong{display:block;font-size:clamp(25px,4vw,39px);font-weight:730;color:var(--text);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.metric small,.fine{font-size:13px;color:var(--muted)}.metric .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}.layout{display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:16px;align-items:start}.controls label{display:block;font-size:14px;font-weight:650;margin:15px 0 4px}.controlrow{display:grid;grid-template-columns:minmax(0,1fr) 83px;gap:8px;align-items:center}.controls input{width:100%;accent-color:var(--cyan)}.controls output{font:600 13px/1.4 ui-monospace,monospace;text-align:right}.controls input[type=number]{font:inherit;background:var(--bg);color:var(--text);padding:8px;border:1px solid var(--line);border-radius:7px}.action{display:flex;gap:8px;margin:20px 0 4px}button{font:inherit;font-weight:750;cursor:pointer;border-radius:8px;padding:10px 14px;border:1px solid var(--line);background:#203b48;color:var(--text)}button.primary{background:var(--cyan);color:#062321;flex:1;border-color:var(--cyan)}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.outcomes .metric{padding:12px;background:#0f202b}.outcomes strong{font-size:clamp(20px,3vw,28px)}.plot{overflow:hidden;background:#0e1c26;border:1px solid var(--line);border-radius:10px;padding:8px;margin:14px 0}.plot svg{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:6px 12px}.legend span:before{content:"";display:inline-block;width:22px;border-top:3px solid var(--color);vertical-align:middle;margin-right:7px}.status{padding:13px;border-radius:9px;background:#203b3c;color:#c7f5df;font-size:14px;border:1px solid #517a70}.status.warn{background:#3d2929;color:var(--danger);border-color:#805454}.method{margin-top:16px}.method ol{padding-left:20px}.method code,pre{font-family:ui-monospace,monospace;color:#ccf7f2}pre{overflow:auto;background:#0c1922;padding:16px;border-radius:10px;font-size:13px}details{margin:18px 0}summary{cursor:pointer;font-weight:750}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:555px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:7px 6px}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}footer{color:var(--muted);padding:30px 0;font-size:13px}.benchmark{margin-bottom:20px}.benchmark .metrics{margin:0}.benchmark .metric{padding:15px}.benchmark .metric strong{font-size:28px}.subtitle{font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.13em;font-size:12px}.status .fine{color:inherit}.contract{display:flex;gap:10px;flex-wrap:wrap}.contract span{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:6px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}.controls h2,.controls p,.controls .action,.controls .fine{grid-column:1/-1}.metrics{gap:8px}.metric,.panel{padding:16px}}@media(max-width:520px){header,main,footer{width:calc(100% - 24px)}header{align-items:flex-start}.metrics,.outcomes{grid-template-columns:1fr}.metric strong,.outcomes strong{font-size:28px}.controls{grid-template-columns:1fr}.hero{padding-top:8px}.action{flex-wrap:wrap}.benchmark .metrics{grid-template-columns:1fr}.plot{padding:0}.tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">ApexGrid<span style="color:var(--cyan)">AI</span></div><a href="https://github.com/abanob219/ApexGridAI">Source on GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div class="subtitle">Energy intelligence research · interactive demo</div>
+<h1>Optimize a day of electricity.</h1>
+<p>Explore how electricity price, carbon intensity, demand and battery constraints change an optimal 24-hour schedule. Every Solve calculates a new finite-state dynamic program in your browser. No server, account or API key is needed.</p>
+<div class="callout"><b>What this page runs:</b> an independent JavaScript battery optimizer on synthetic load, derived from a recorded C++ scenario. It does not run the native C++ model, retrain AI, optimize flexible tasks or control real equipment.</div>
+</section>
+<section class="benchmark" aria-labelledby="bench-heading">
+<h2 id="bench-heading">Recorded native benchmarks</h2>
+<p class="muted">These are separate experiments performed by the project's C++20 engine, not results calculated in your browser.</p>
+<div class="metrics">
+<div class="metric"><div class="label">Synthetic hourly rows</div><strong>103,104</strong><small>12 simulated buildings × one year minus lag warm-up</small></div>
+<div class="metric"><div class="label">Normal holdout MAE</div><strong>12.10 → 4.00 kW</strong><small>Seasonal baseline vs selected MLP · synthetic</small></div>
+<div class="metric"><div class="label">Industrial 60-minute MAE</div><strong>12.42 → 8.96 kWh</strong><small>Persistence vs selected model · historical UCI steel industry dataset</small></div>
+</div>
+</section>
+<section class="layout">
+<form class="panel controls" id="controls">
+<h2>Scenario controls</h2><p class="fine">A day from the 12-building synthetic portfolio. Change an assumption and solve again.</p>
+<div><label for="mult">Demand multiplier</label><div class="controlrow"><input id="mult" type="range" min="0.5" max="1.5" step="0.05" value="1"><output id="mult-v" for="mult">1.00×</output></div></div>
+<div><label for="capacity">Battery capacity (kWh)</label><div class="controlrow"><input id="capacity" type="range" min="0" max="600" step="20" value="220"><output id="capacity-v" for="capacity">220 kWh</output></div></div>
+<div><label for="rate">SOC change limit (kWh/hour)</label><div class="controlrow"><input id="rate" type="range" min="0" max="100" step="5" value="40"><output id="rate-v" for="rate">40 kWh</output></div></div>
+<div><label for="eff">Charge / discharge efficiency</label><div class="controlrow"><input id="eff" type="range" min="75" max="100" step="1" value="92"><output id="eff-v" for="eff">92%</output></div></div>
+<div><label for="carbon">Carbon value ($/kg)</label><div class="controlrow"><input id="carbon" type="range" min="0" max="2" step=".05" value="0"><output id="carbon-v" for="carbon">$0.00</output></div></div>
+<div><label for="peakprice">Peak tariff multiplier</label><div class="controlrow"><input id="peakprice" type="range" min=".5" max="3" step=".1" value="1"><output id="peakprice-v" for="peakprice">1.0×</output></div></div>
+<div><label for="cap">Hard grid cap (kW)</label><input id="cap" type="number" min="0" max="10000" step="1" value="0"><div class="fine">0 disables the cap. All requested load must be served.</div></div>
+<div class="action"><button type="submit" class="primary" id="solve">Solve scenario</button><button type="reset" id="reset">Reset</button></div>
+<p class="fine">Initial and terminal state of charge are both half capacity; integer-kWh state space. Prices, carbon intensities and demand are illustrative.</p>
+</form>
+<div class="panel" id="results" aria-labelledby="result-heading">
+<h2 id="result-heading">Optimal dispatch</h2>
+<div class="status" role="status" id="status" aria-live="polite">Calculating default scenario…</div>
+<div class="outcomes" id="outcomes">
+<div class="metric"><div class="label">Electricity cost</div><strong id="cost">–</strong><small id="cost-ref"></small></div>
+<div class="metric"><div class="label">CO₂ emissions</div><strong id="emissions">–</strong><small id="emissions-ref"></small></div>
+<div class="metric"><div class="label">Peak grid load</div><strong id="peak">–</strong><small id="peak-ref"></small></div>
+</div>
+<div class="plot"><div id="loadchart"></div><div class="legend"><span style="--color:var(--blue)">Demand, before battery</span><span style="--color:var(--cyan)">Optimized grid</span><span style="--color:var(--amber)">Grid cap when enabled</span></div></div>
+<div class="plot"><div id="socchart"></div><div class="legend"><span style="--color:var(--cyan)">State of charge (kWh)</span></div></div>
+<div class="contract" id="checks"></div>
+<details><summary>View hourly schedule and assumptions</summary><div class="scroll"><table><thead><tr><th>Hour</th><th>Demand (kW)</th><th>Grid (kW)</th><th>End SOC (kWh)</th><th>Tariff ($/kWh)</th><th>Carbon (kg/kWh)</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</div></section>
+<section class="panel method">
+<h2>What the algorithm does</h2>
+<ol><li>For each hour, evaluate every reachable integer-kWh battery state and bounded charge/discharge transition.</li><li>Translate a state change Δ into grid energy: <code>load + Δ / η</code> if charging, or <code>load + Δ × η</code> if discharging. Reject negative grid draw and violations of the hard cap.</li><li>Minimize <code>Σ grid × (tariff + carbonValue × carbonIntensity)</code>. Retain the cheapest prefix to each state; recover the optimal trajectory by backtracking at the required terminal SOC.</li></ol>
+<p class="muted">The number of candidate transitions is bounded by 24 × (capacity + 1) × (2 × rate + 1). A no-battery comparison is meaningful only when it also meets the hard cap. Positive carbon value is an illustrative tradeoff, not a real carbon fee. Equal-cost trajectories can differ in secondary emissions or peak metrics; the default scenario reproduces the recorded native cost, not necessarily its exact battery trajectory. Degradation, demand charges, export, equipment cycling and dispatch costs are not modeled.</p>
+<h2 style="margin-top:24px">Run the full local engine</h2>
+<p>The native application adds forecast training, anomaly diagnosis, flexible-load min-cost flow, and direct CLI/API access. This demo can run from a downloaded HTML file, but the full engine needs a compiler and Python.</p>
+<pre><code>git clone https://github.com/abanob219/ApexGridAI.git
+cd ApexGridAI
+make -j2 all
+make test
+make demo
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-mcp.txt
+python -m apexgrid</code></pre>
+<p class="muted">Open <a href="https://github.com/abanob219/ApexGridAI/blob/main/docs/INTERVIEW_GUIDE.md">the reproducibility and interview guide</a>. Historical data attribution: <a href="https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption">UCI Steel Industry Energy Consumption, CC BY 4.0</a>. Results are for a single industrial dataset or synthetic scenarios, not proven building performance.</p>
+</section>
+</main>
+<footer>AI-assisted engineering portfolio prototype. Advisory research only; not a real facility controller, commercial product or validated savings claim.</footer>
+<script id="scenario-data" type="application/json">{"source":"artifacts/report.json: scenarios[cost].optimized_schedule.combined_load; tariff; carbon","load":[1627.602917,1659.993933,1669.736452,1634.164241,1672.236469,1705.93791,1778.553975,1881.268635,2045.528675,2210.164735,2323.344562,2362.110764,2375.327363,2335.261583,2262.447721,2062.826235,1877.810387,1701.595047,1576.981006,1492.533138,1460.140475,1548.113974,1572.630506,1591.732866],"tariff":[0.127,0.127,0.127,0.127,0.127,0.127,0.127,0.197,0.197,0.197,0.197,0.197,0.197,0.197,0.197,0.287,0.287,0.287,0.287,0.287,0.287,0.127,0.127,0.127],"carbon":[0.2801451735,0.264896255,0.2271389102,0.2140214295,0.1926295215,0.1809627746,0.1544828754,0.1541255816,0.1545645076,0.1613840264,0.170281447,0.1753756106,0.1938911154,0.2153613087,0.2477639631,0.2559798744,0.279233011,0.3022557208,0.3112119274,0.3203167146,0.3299347449,0.3155550236,0.3184192153,0.3066090466],"nativeCost":8487.825887,"nativeEmissions":10319.83092,"nativePeak":2375.327363}</script>
+<script>
+"use strict";
+const recorded=JSON.parse(document.getElementById("scenario-data").textContent);
+const $=id=>document.getElementById(id);
+const usd=x=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(x);
+const num=(x,n=1)=>x.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n});
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function summarize(grid,tariff,carbon,weight){const cost=sum(grid.map((g,h)=>g*tariff[h])),emissions=sum(grid.map((g,h)=>g*carbon[h]));return {cost,emissions,peak:Math.max(...grid),objective:cost+weight*emissions};}
+function optimize(load,tariff,carbon,p) {
+  const {capacity,rate,eff,weight,cap}=p,H=load.length,start=capacity/2;
+  if(!Number.isInteger(capacity)||capacity<0||capacity>600||!Number.isInteger(start)||!Number.isInteger(rate)||rate<0||rate>100||!Number.isFinite(eff)||eff<.75||eff>1||!Number.isFinite(weight)||weight<0||weight>2||!Number.isFinite(cap)||cap<0||cap>1e4||!H||H>24||tariff.length!==H||carbon.length!==H||[...load,...tariff,...carbon].some(x=>!Number.isFinite(x)||x<0))throw Error("Invalid scenario bounds.");
+  let current=new Float64Array(capacity+1);current.fill(Infinity);current[start]=0;const back=[];
+  for(let h=0;h<H;h++){
+    const next=new Float64Array(capacity+1);next.fill(Infinity);const predecessor=new Int32Array(capacity+1);predecessor.fill(-1);
+    for(let a=0;a<=capacity;a++){
+      if(!Number.isFinite(current[a]))continue;
+      for(let b=Math.max(0,a-rate);b<=Math.min(capacity,a+rate);b++){
+        const d=b-a,g=load[h]+(d>=0?d/eff:d*eff);
+        if(g< -1e-9||(cap>0&&g>cap+1e-9))continue;
+        const score=current[a]+g*(tariff[h]+weight*carbon[h]);
+        if(score<next[b]){next[b]=score;predecessor[b]=a;}
+      }
+    }
+    current=next;back.push(predecessor);
+  }
+  if(!Number.isFinite(current[start]))return null;
+  const soc=new Array(H+1);soc[H]=start;
+  for(let h=H-1;h>=0;h--)soc[h]=back[h][soc[h+1]];
+  const grid=load.map((v,h)=>{const d=soc[h+1]-soc[h];return v+(d>=0?d/eff:d*eff);});
+  const metrics=summarize(grid,tariff,carbon,weight);
+  const feasible=soc[0]===start&&soc[H]===start&&soc.every(v=>Number.isInteger(v)&&v>=0&&v<=capacity)&&soc.slice(1).every((v,h)=>Math.abs(v-soc[h])<=rate)&&grid.every(g=>g>=-1e-9&&(cap===0||g<=cap+1e-9))&&Math.abs(metrics.objective-current[start])<=1e-7*Math.max(1,Math.abs(current[start]));
+  if(!feasible)throw Error("Independent optimization invariant failed.");
+  return {soc,grid,...metrics};
+}
+function chart(element,series,title,unit,cap=null) {
+  const W=800,H=235,X=62,Y=25,R=18,B=34;
+  let all=series.flatMap(s=>s.values);if(cap!==null)all.push(cap);
+  const max=Math.max(...all,1), min=Math.max(0,Math.min(...all,max*.88)-.05*max), high=max*1.06;
+  const n=Math.max(...series.map(s=>s.values.length)), x=i=>X+i*(W-X-R)/(n-1), y=v=>Y+(high-v)*(H-Y-B)/(high-min);
+  let lines="";
+  for(let i=0;i<=4;i++){let v=min+(high-min)*i/4;lines+='<line x1="'+X+'" y1="'+y(v)+'" x2="'+(W-R)+'" y2="'+y(v)+'" stroke="#2a414d"/><text x="'+(X-8)+'" y="'+(y(v)+4)+'" fill="#a9bfcb" font-size="12" text-anchor="end">'+num(v,0)+'</text>';}
+  for(const i of [0,4,8,12,16,20,n-1].filter((v,i,a)=>v<n&&a.indexOf(v)===i))lines+='<text x="'+x(i)+'" y="'+(H-11)+'" fill="#a9bfcb" font-size="12" text-anchor="middle">'+String(i).padStart(2,"0")+'</text>';
+  if(cap!==null)lines+='<line x1="'+X+'" x2="'+(W-R)+'" y1="'+y(cap)+'" y2="'+y(cap)+'" stroke="#ffd479" stroke-width="2" stroke-dasharray="6 5"/>';
+  for(const s of series){lines+='<polyline fill="none" stroke="'+s.color+'" stroke-width="'+(s.dash?2:3)+'" '+(s.dash?'stroke-dasharray="5 4"':'')+' points="'+s.values.map((v,i)=>x(i)+','+y(v)).join(" ")+'"/>';}
+  element.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+' chart, '+unit+'"><title>'+title+'</title><text x="'+X+'" y="17" font-size="13" font-weight="600" fill="#e9f3f7">'+title+' · '+unit+'</text>'+lines+'</svg>';
+}
+const sliderSpecs={mult:v=>v.toFixed(2)+"×",capacity:v=>v+" kWh",rate:v=>v+" kWh",eff:v=>v+"%",carbon:v=>usd(v),peakprice:v=>v.toFixed(1)+"×"};
+function labels(){for(const [key,fmt] of Object.entries(sliderSpecs))$(key+"-v").textContent=fmt(Number($(key).value));}
+function render() {
+  labels();
+  const p={capacity:Number($("capacity").value),rate:Number($("rate").value),eff:Number($("eff").value)/100,weight:Number($("carbon").value),cap:Number($("cap").value)};
+  const load=recorded.load.map(v=>v*Number($("mult").value));
+  const tariff=recorded.tariff.map((v,i)=>v*(i>=15&&i<=20?Number($("peakprice").value):1));const carbon=recorded.carbon;
+  const baseline=summarize(load,tariff,carbon,p.weight),baseOK=p.cap===0||baseline.peak<=p.cap+1e-9;
+  const solved=optimize(load,tariff,carbon,p);const status=$("status");
+  const results=[["cost",x=>usd(x)],["emissions",x=>num(x)+" kg"],["peak",x=>num(x)+" kW"]];
+  status.classList.toggle("warn",!solved || !baseOK);
+  if(solved){
+    const saving=baseline.cost-solved.cost;
+    const comparison=baseOK? " No-battery reference is feasible; cost difference "+(saving>=0?"lower by ":"higher by ")+usd(Math.abs(saving))+".": " No-battery reference violates the cap; the cost difference is not comparable.";
+    status.textContent="Feasible terminal-SOC schedule. "+comparison+" Weighted objective: "+usd(solved.objective)+".";
+    $("checks").innerHTML='<span>✓ Nonnegative grid</span><span>✓ SOC &amp; hourly rate bounds</span><span>✓ Terminal SOC '+solved.soc.at(-1)+' kWh</span><span>✓ '+(p.cap?"Cap satisfied":"No cap requested")+'</span>';
+  }else{
+    status.textContent="No feasible schedule under these constraints. Try a larger grid cap, rate or battery capacity, or lower demand. No unserved load or savings are reported.";
+    $("checks").textContent="";
+  }
+  for(const [key,fmt] of results){$(key).textContent=solved?fmt(solved[key]):"N/A";$(key+"-ref").textContent="No battery: "+fmt(baseline[key])+(baseOK?"":" (cap violated)");}
+  chart($("loadchart"),[{values:load,color:"#86afff",dash:true},...(solved?[{values:solved.grid,color:"#47dbca"}]:[])],"Hourly demand and grid","kW",p.cap||null);
+  if(solved)chart($("socchart"),[{values:solved.soc,color:"#47dbca"}],"Battery state of charge","kWh");
+  else $("socchart").textContent="State of charge unavailable: constraints are infeasible.";
+  $("rows").innerHTML=load.map((v,i)=>'<tr><td>'+String(i).padStart(2,"0")+':00</td><td>'+num(v,2)+'</td><td>'+(solved?num(solved.grid[i],2):'—')+'</td><td>'+(solved?num(solved.soc[i+1],0):'—')+'</td><td>'+tariff[i].toFixed(3)+'</td><td>'+carbon[i].toFixed(3)+'</td></tr>').join("");
+  return {solved,baseline,baseOK};
+}
+for(const key of Object.keys(sliderSpecs))$(key).addEventListener("input",labels);
+$("controls").addEventListener("submit",e=>{e.preventDefault();render()});
+$("controls").addEventListener("reset",()=>setTimeout(render,0));
+render();
+</script>
+</body>
+</html>
